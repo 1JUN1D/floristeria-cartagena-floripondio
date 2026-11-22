@@ -846,3 +846,184 @@
     .band-heading { margin: 1.8rem 0 0.2rem; }
     .band-heading p { font-size: 0.88rem; }
 }
+
+/* ===================================
+   GRADOS · filtro destacado y flyer flotante
+   =================================== */
+.filter-btn.filter-btn-grados {
+    border-color: var(--catalog-primary, #EE82A5);
+    background: #FCEEF3;
+    color: #B8466F;
+    font-weight: 600;
+}
+.filter-btn.filter-btn-grados.active {
+    background: #EE82A5;
+    border-color: #EE82A5;
+    color: #fff;
+}
+.grados-flyer {
+    position: fixed;
+    left: 24px;
+    bottom: 24px;
+    z-index: 9998;
+    width: 300px;
+    max-width: calc(100vw - 132px);
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(31, 44, 37, 0.28), 0 0 0 1px rgba(238, 130, 165, 0.35);
+    font-family: 'BasicCommercial LT Light', 'Work Sans', system-ui, sans-serif;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(24px) scale(0.96);
+    transform-origin: bottom left;
+    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.35s ease, visibility 0s linear 0.45s;
+}
+.grados-flyer.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+}
+.grados-flyer__media {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    background: #FCEEF3;
+}
+.grados-flyer__media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+.grados-flyer__media img.is-active { opacity: 1; }
+.grados-flyer__badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 2;
+    background: #3E584A;
+    color: #fff;
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 0.45rem 0.75rem;
+    border-radius: 999px;
+}
+.grados-flyer__close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 2;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    color: #1F2C25;
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+}
+.grados-flyer__progress {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    z-index: 2;
+    height: 3px;
+    width: 0;
+    background: #EE82A5;
+}
+.grados-flyer__body { padding: 16px 18px 18px; }
+.grados-flyer__title {
+    font-family: 'Walkingrush', 'DM Serif Display', Georgia, serif;
+    font-size: 1.35rem;
+    line-height: 1.15;
+    color: #3E584A;
+    margin: 0 0 4px;
+}
+.grados-flyer__text {
+    font-size: 0.85rem;
+    line-height: 1.45;
+    color: #27342D;
+    margin: 0 0 10px;
+}
+.grados-flyer__text strong { color: #B8466F; }
+.grados-flyer__item {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 2.4em;
+    font-size: 0.78rem;
+    line-height: 1.3;
+    color: #2E4338;
+    margin: 0 0 12px;
+}
+.grados-flyer__item span:last-child {
+    color: #B8466F;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.grados-flyer__cta {
+    display: block;
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: none;
+    border-radius: 999px;
+    background: #EE82A5;
+    color: #fff;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+.grados-flyer__cta:hover { background: #B8466F; transform: translateY(-1px); }
+.grados-tab {
+    position: fixed;
+    left: 24px;
+    bottom: 28px;
+    z-index: 9997;
+    border: none;
+    border-radius: 999px;
+    background: #3E584A;
+    color: #fff;
+    padding: 0.75rem 1.1rem;
+    font-family: 'BasicCommercial LT Light', 'Work Sans', system-ui, sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    box-shadow: 0 10px 28px rgba(31, 44, 37, 0.3), 0 0 0 2px rgba(238, 130, 165, 0.6);
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.grados-tab.is-visible {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+}
+@media (max-width: 600px) {
+    .grados-flyer {
+        left: 12px;
+        bottom: 12px;
+        width: 250px;
+        max-width: calc(100vw - 112px);
+    }
+    .grados-flyer__media { aspect-ratio: 16 / 10; }
+    .grados-flyer__badge { font-size: 0.58rem; letter-spacing: 0.1em; padding: 0.4rem 0.6rem; }
+    .grados-flyer__body { padding: 12px 14px 14px; }
+    .grados-flyer__title { font-size: 1.1rem; }
+    .grados-flyer__text { font-size: 0.8rem; margin-bottom: 10px; }
+    .grados-flyer__item { display: none; }
+    .grados-flyer__cta { padding: 0.7rem 1rem; font-size: 0.85rem; }
+    .grados-tab { left: 12px; bottom: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .grados-flyer, .grados-flyer__media img, .grados-tab { transition: none; }
+}
